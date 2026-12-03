@@ -48,7 +48,7 @@ Settings → Developer → Edit config, then add:
     "talksign": {
       "command": "uvx",
       "args": ["talksign-mcp"],
-      "env": { "TALKSIGN_API_KEY": "ts_live_..." }
+      "env": { "TALKSIGN_API_KEY": "sk-live-..." }
     }
   }
 }
@@ -57,7 +57,7 @@ Settings → Developer → Edit config, then add:
 ### Claude Code
 
 ```bash
-claude mcp add talksign --env TALKSIGN_API_KEY=ts_live_... -- uvx talksign-mcp
+claude mcp add talksign --env TALKSIGN_API_KEY=sk-live-... -- uvx talksign-mcp
 ```
 
 ### Cursor
@@ -74,7 +74,7 @@ claude mcp add talksign --env TALKSIGN_API_KEY=ts_live_... -- uvx talksign-mcp
     "talksign": {
       "command": "uvx",
       "args": ["talksign-mcp"],
-      "env": { "TALKSIGN_API_KEY": "ts_live_..." }
+      "env": { "TALKSIGN_API_KEY": "sk-live-..." }
     }
   }
 }
@@ -84,7 +84,7 @@ claude mcp add talksign --env TALKSIGN_API_KEY=ts_live_... -- uvx talksign-mcp
 
 ```bash
 pip install talksign-mcp
-TALKSIGN_API_KEY=ts_live_... talksign-mcp
+TALKSIGN_API_KEY=sk-live-... talksign-mcp
 ```
 
 ## Try it

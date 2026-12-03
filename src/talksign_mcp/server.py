@@ -4,7 +4,7 @@ Gives AI assistants (Claude, ChatGPT, Cursor, VS Code, agent frameworks) tools f
 text to sign language video (Echo 2.0), sign language gloss, Morph (animate a person with a signing
 video), a live sign language interpreter in video meetings, avatars, jobs and balance.
 
-Run: ``TALKSIGN_API_KEY=ts_live_... talksign-mcp`` (stdio). Paid tools say their price in their description;
+Run: ``TALKSIGN_API_KEY=sk-live-... talksign-mcp`` (stdio). Paid tools say their price in their description;
 the free ones are marked read-only.
 """
 

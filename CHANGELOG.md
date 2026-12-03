@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-05)
+
+README: API keys look like `sk-live-...`.
+
 ## 0.1.1 (2026-12-05)
 
 Listed in the official MCP Registry as `io.github.talksign/talksign-mcp` (README ownership marker).

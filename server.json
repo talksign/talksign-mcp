@@ -4,12 +4,12 @@
   "title": "Talksign",
   "description": "Sign language video for AI assistants: text to sign, Morph, live meeting interpreter.",
   "repository": { "url": "https://github.com/talksign/talksign-mcp", "source": "github" },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "talksign-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "TALKSIGN_API_KEY", "description": "Your Talksign API key (developer.talksign.co)", "isRequired": true, "isSecret": true }
