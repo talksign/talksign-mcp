@@ -1,0 +1,24 @@
+# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as
+# io.github.talksign/talksign-mcp. GitHub OIDC proves the repo belongs to the talksign org; no secrets needed.
+# Run after the matching version is on PyPI: Actions -> "Publish to MCP Registry" -> Run workflow.
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
