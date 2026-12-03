@@ -1,5 +1,7 @@
 # Talksign MCP server
 
+<!-- mcp-name: io.github.talksign/talksign-mcp -->
+
 [![PyPI](https://img.shields.io/pypi/v/talksign-mcp)](https://pypi.org/project/talksign-mcp/)
 
 Give Claude, ChatGPT, Cursor, VS Code and any other [MCP](https://modelcontextprotocol.io) client

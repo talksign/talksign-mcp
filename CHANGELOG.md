@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-05)
+
+Listed in the official MCP Registry as `io.github.talksign/talksign-mcp` (README ownership marker).
+
 ## 0.1.0 (2026-12-04)
 
 First release: `text_to_sign`, `render_sign_video`, `text_to_gloss`, `morph_video`, `get_job`, `cancel_job`,
