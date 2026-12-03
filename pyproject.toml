@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "talksign-mcp"
+dynamic = ["version"]
+description = "MCP server for the Talksign API: let Claude, ChatGPT, Cursor and other AI assistants turn text into sign language video."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Talksign" }]
+keywords = ["mcp", "model context protocol", "talksign", "sign language", "asl", "accessibility", "claude", "cursor"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = ["mcp>=2.3,<3", "talksign>=0.2.1,<0.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
+
+[project.scripts]
+talksign-mcp = "talksign_mcp.server:main"
+
+[project.urls]
+Homepage = "https://talksign.co"
+Documentation = "https://github.com/talksign/talksign-mcp#readme"
+Repository = "https://github.com/talksign/talksign-mcp"
+Issues = "https://github.com/talksign/talksign-mcp/issues"
+Changelog = "https://github.com/talksign/talksign-mcp/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/talksign_mcp/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/talksign_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

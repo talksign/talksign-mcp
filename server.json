@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.talksign/talksign-mcp",
+  "title": "Talksign",
+  "description": "Sign language video for AI assistants: text to sign, Morph, live meeting interpreter.",
+  "repository": { "url": "https://github.com/talksign/talksign-mcp", "source": "github" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "talksign-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "TALKSIGN_API_KEY", "description": "Your Talksign API key (developer.talksign.co)", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}

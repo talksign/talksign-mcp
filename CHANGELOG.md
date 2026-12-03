@@ -1,0 +1,6 @@
+# Changelog
+
+## 0.1.0 (2026-12-04)
+
+First release: `text_to_sign`, `render_sign_video`, `text_to_gloss`, `morph_video`, `get_job`, `cancel_job`,
+`send_interpreter_to_meeting`, `get_meeting`, `stop_meeting`, `list_avatars`, `get_balance`.
