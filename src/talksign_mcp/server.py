@@ -145,15 +145,25 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
     @mcp.tool(
         title="Render a sign language video (MP4)",
         annotations=PAID,
-        description="Render text as ONE downloadable MP4 of the avatar signing it (Echo 2.0). Costs the Sign Video "
-        "rate (about $1.32 per minute of rendered video, minimum $0.01). Waits up to wait_seconds for the "
+        description="Render text as ONE downloadable MP4 of the avatar signing it. model: echo-2.0 (default; "
+        "720p or 1080p) or echo-2.0-lite (720p only). Costs per second of rendered video: Echo 2.0 $0.044 at "
+        "720p, $0.066 at 1080p; Echo 2.0 Lite $0.0083; minimum $0.01. Waits up to wait_seconds for the "
         "video; if it is not ready by then, returns a job id to pass to get_job.",
     )
     async def render_sign_video(
-        text: str, language: str = "asl", avatar: str | None = None, wait_seconds: int = 90
+        text: str,
+        language: str = "asl",
+        avatar: str | None = None,
+        model: Literal["echo-2.0", "echo-2.0-lite"] = "echo-2.0",
+        resolution: Literal["720p", "1080p"] = "720p",
+        wait_seconds: int = 90,
     ) -> dict[str, Any]:
+        if model == "echo-2.0-lite" and resolution != "720p":
+            raise ToolError("echo-2.0-lite makes 720p only. Use resolution 720p, or model echo-2.0 for 1080p.")
         try:
-            job = await client().speech_to_sign.studio(_text(text), language=language, avatar=avatar, async_=True)
+            job = await client().speech_to_sign.studio(
+                _text(text), language=language, avatar=avatar, model=model, resolution=resolution, async_=True
+            )
             job_id = job.get("id")
             if job_id and wait_seconds > 0:
                 try:
@@ -169,7 +179,7 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         title="Text to sign gloss",
         annotations=PAID,
         description="Return only the sign language gloss (the signs in signing order, e.g. 'TOMORROW STORE I GO') "
-        "for text, without video. Costs the Speech-to-Sign rate on the text length (fractions of a cent).",
+        "for text, without video. Costs $0.0017 per second of the text's spoken length (fractions of a cent).",
     )
     async def text_to_gloss(text: str, language: str = "asl") -> dict[str, Any]:
         try:
@@ -188,7 +198,7 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         title="Morph: make a person sign",
         annotations=PAID,
         description="Animate the person in a photo (or a preset avatar) so they perform the signing in a short "
-        "video. Inputs are LOCAL file paths. Costs $0.055/s of output at 480p or $0.11/s at 720p, 10 s minimum. "
+        "video. Inputs are LOCAL file paths. Costs $0.088/s of output at 720p or $0.132/s at 1080p, 10 s minimum. "
         "consent MUST be true and only when the user has explicitly confirmed they have the rights to the photo "
         "and video and the consent of every person in them; never assume it. Returns a job id; poll get_job. "
         "Output carries a machine-readable AI-generated label.",
@@ -198,7 +208,7 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         consent: bool,
         photo_path: str | None = None,
         avatar: Literal["arthur", "amara", "daniel", "elena"] | None = None,
-        quality: Literal["480p", "720p"] = "480p",
+        quality: Literal["720p", "1080p"] = "720p",
     ) -> dict[str, Any]:
         if consent is not True:
             raise ToolError(
@@ -247,8 +257,8 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         title="Send a sign language interpreter to a meeting",
         annotations=PAID,
         description="Send the Talksign AI interpreter into a Google Meet, Zoom or Microsoft Teams "
-        "call; once the host admits it, it signs what is said on its camera. Costs about $0.40 per "
-        "minute in the call. disclosure_accepted MUST be true only when the user confirms participants are "
+        "call; once the host admits it, it signs what is said on its camera. Costs $0.0066 per "
+        "second in the call. disclosure_accepted MUST be true only when the user confirms participants are "
         "told an AI interpreter is in the call. Returns a meeting id for get_meeting / stop_meeting.",
     )
     async def send_interpreter_to_meeting(

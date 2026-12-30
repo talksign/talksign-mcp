@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `render_sign_video`: choose `model` (`echo-2.0`, `echo-2.0-lite`) and `resolution` (`720p`, `1080p`; Lite 720p only). Prices per second.
+- `morph_video`: 720p or 1080p (480p is no longer sold).
+
 ## 0.1.2 (2026-12-05)
 
 README: API keys look like `sk-live-...`.
