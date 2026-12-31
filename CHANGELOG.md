@@ -4,6 +4,7 @@
 
 - `render_sign_video`: Echo 2.0, choose `resolution` (`720p`, `1080p`). Prices per second.
 - `morph_video`: 720p or 1080p (480p is no longer sold).
+- Lower API prices (31 Dec 2026): live signing $0.0075/s, sign video $0.03/s (720p) or $0.045/s (1080p), Morph $0.06/s or $0.09/s, meeting $0.0045/s.
 
 ## 0.1.2 (2026-12-05)
 

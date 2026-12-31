@@ -15,11 +15,11 @@ Built on the [Talksign API](https://developer.talksign.co) and the
 
 | Tool | What it does | Price |
 |---|---|---|
-| `text_to_sign` | Text → playlist of short signed clips (Echo 2.0), fast enough for live use | $0.0083 per second of signing |
-| `render_sign_video` | Text → one downloadable MP4 of the avatar signing | Echo 2.0: $0.044/s (720p), $0.066/s (1080p) |
+| `text_to_sign` | Text → playlist of short signed clips (Echo 2.0 Lite), fast enough for live use | $0.0075 per second of signing |
+| `render_sign_video` | Text → one downloadable MP4 of the avatar signing | Echo 2.0: $0.03/s (720p), $0.045/s (1080p) |
 | `text_to_gloss` | Text → sign language gloss (signs in signing order) | fractions of a cent |
-| `morph_video` | Make the person in a photo (or a preset avatar) perform a signing video | $0.088/s (720p), $0.132/s (1080p), 10 s min |
-| `send_interpreter_to_meeting` | AI interpreter joins Google Meet, Zoom or Teams and signs what is said | $0.0066 per second |
+| `morph_video` | Make the person in a photo (or a preset avatar) perform a signing video | $0.06/s (720p), $0.09/s (1080p), 10 s min |
+| `send_interpreter_to_meeting` | AI interpreter joins Google Meet, Zoom or Teams and signs what is said | $0.0045 per second |
 | `get_meeting`, `stop_meeting` | Meeting interpreter status / make it leave | free |
 | `get_job`, `cancel_job` | Status and result of a render; cancel (not charged) | free |
 | `list_avatars` | Avatars you can use | free |

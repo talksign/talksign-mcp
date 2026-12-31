@@ -146,8 +146,8 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         title="Render a sign language video (MP4)",
         annotations=PAID,
         description="Render text as ONE downloadable MP4 of the avatar signing it. Made with Echo 2.0 at "
-        "720p or 1080p. Costs per second of rendered video: $0.044 at "
-        "720p, $0.066 at 1080p; minimum $0.01. Waits up to wait_seconds for the "
+        "720p or 1080p. Costs per second of rendered video: $0.03 at "
+        "720p, $0.045 at 1080p; minimum $0.01. Waits up to wait_seconds for the "
         "video; if it is not ready by then, returns a job id to pass to get_job.",
     )
     async def render_sign_video(
@@ -196,7 +196,7 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         title="Morph: make a person sign",
         annotations=PAID,
         description="Animate the person in a photo (or a preset avatar) so they perform the signing in a short "
-        "video. Inputs are LOCAL file paths. Costs $0.088/s of output at 720p or $0.132/s at 1080p, 10 s minimum. "
+        "video. Inputs are LOCAL file paths. Costs $0.06/s of output at 720p or $0.09/s at 1080p, 10 s minimum. "
         "consent MUST be true and only when the user has explicitly confirmed they have the rights to the photo "
         "and video and the consent of every person in them; never assume it. Returns a job id; poll get_job. "
         "Output carries a machine-readable AI-generated label.",
@@ -255,7 +255,7 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
         title="Send a sign language interpreter to a meeting",
         annotations=PAID,
         description="Send the Talksign AI interpreter into a Google Meet, Zoom or Microsoft Teams "
-        "call; once the host admits it, it signs what is said on its camera. Costs $0.0066 per "
+        "call; once the host admits it, it signs what is said on its camera. Costs $0.0045 per "
         "second in the call. disclosure_accepted MUST be true only when the user confirms participants are "
         "told an AI interpreter is in the call. Returns a meeting id for get_meeting / stop_meeting.",
     )
