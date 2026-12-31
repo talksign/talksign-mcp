@@ -145,21 +145,19 @@ def build_server(client_factory: ClientFactory = _client_factory) -> MCPServer:
     @mcp.tool(
         title="Render a sign language video (MP4)",
         annotations=PAID,
-        description="Render text as ONE downloadable MP4 of the avatar signing it. model: echo-2.0 (default; "
-        "720p or 1080p) or echo-2.0-lite (720p only). Costs per second of rendered video: Echo 2.0 $0.044 at "
-        "720p, $0.066 at 1080p; Echo 2.0 Lite $0.0083; minimum $0.01. Waits up to wait_seconds for the "
+        description="Render text as ONE downloadable MP4 of the avatar signing it. Made with Echo 2.0 at "
+        "720p or 1080p. Costs per second of rendered video: $0.044 at "
+        "720p, $0.066 at 1080p; minimum $0.01. Waits up to wait_seconds for the "
         "video; if it is not ready by then, returns a job id to pass to get_job.",
     )
     async def render_sign_video(
         text: str,
         language: str = "asl",
         avatar: str | None = None,
-        model: Literal["echo-2.0", "echo-2.0-lite"] = "echo-2.0",
+        model: Literal["echo-2.0"] = "echo-2.0",
         resolution: Literal["720p", "1080p"] = "720p",
         wait_seconds: int = 90,
     ) -> dict[str, Any]:
-        if model == "echo-2.0-lite" and resolution != "720p":
-            raise ToolError("echo-2.0-lite makes 720p only. Use resolution 720p, or model echo-2.0 for 1080p.")
         try:
             job = await client().speech_to_sign.studio(
                 _text(text), language=language, avatar=avatar, model=model, resolution=resolution, async_=True
